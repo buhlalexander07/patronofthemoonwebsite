@@ -196,3 +196,9 @@ export const shows = [
     details: '[ADD DETAILS — age restrictions, accessibility, etc.]',
   },
 ]
+
+/* --------------------------------- CONTACT -------------------------------- */
+// Photo under the email address. Any image path in /public. Leave src '' to show nothing.
+export const contact = {
+  image: { src: 'images/photos/rehearsal-02.JPG', alt: '', ratio: '3/2' },
+}

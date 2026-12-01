@@ -1,10 +1,13 @@
 import Layout from '../components/Layout.jsx'
 import Text from '../components/Text.jsx'
-import Logo from '../components/Logo.jsx'
+import Photo from '../components/Photo.jsx'
 import { SocialLinks, EmailLink, visibleSocials } from '../components/Links.jsx'
-import { copy } from '../content.js'
+import { DRAFT_MODE, copy, contact } from '../content.js'
+import { isFilled } from '../lib.js'
 
 export default function Contact() {
+  const img = contact?.image || {}
+
   return (
     <Layout page="contact">
       <div className="page">
@@ -14,13 +17,21 @@ export default function Contact() {
         </header>
 
         <div className="contact">
-        <section className="contact__mail" aria-label="Email">
-          <Text as="p" className="contact__label" value={copy.contactLabel} />
-          <div className="contact__stack">
+          <section className="contact__mail" aria-label="Email">
+            <Text as="p" className="contact__label" value={copy.contactLabel} />
             <EmailLink className="contact__email" />
-            <Logo className="contact__logo" />
-          </div>
-        </section>
+
+            {(isFilled(img.src) || DRAFT_MODE) && (
+              <figure className="contact__photo">
+                <Photo
+                  src={img.src}
+                  alt={isFilled(img.alt) ? img.alt : ''}
+                  ratio={img.ratio || '3/2'}
+                  label="[ADD CONTACT PHOTO]"
+                />
+              </figure>
+            )}
+          </section>
 
           {visibleSocials().length > 0 && (
             <section className="contact__social" aria-labelledby="social-title">

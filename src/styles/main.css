@@ -547,8 +547,9 @@ figcaption {
 .contact__email {
   display: inline-block; font-family: var(--font-display); font-style: italic;
   font-size: clamp(1.3rem, 4.5vw, 3rem); line-height: 1.1; color: var(--frost);
-  overflow-wrap: anywhere; text-underline-offset: 0.18em;
+  overflow-wrap: anywhere; text-decoration: none;
 }
+.contact__photo { margin-top: var(--s-6); max-width: 640px; }
 .contact__stack { display: inline-flex; flex-direction: column; }
 .contact__logo { width: 0; min-width: 100%; height: auto; aspect-ratio: 1; margin-top: var(--s-6); }
 @media (min-width: 1024px) {
