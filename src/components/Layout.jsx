@@ -24,9 +24,9 @@ export default function Layout({ page, children }) {
         </filter>
         <filter id="pom-split" colorInterpolationFilters="sRGB">
           <feComponentTransfer>
-            <feFuncR type="table" tableValues="0.02 0.24 0.62 1" />
-            <feFuncG type="table" tableValues="0.03 0.27 0.6 0.95" />
-            <feFuncB type="table" tableValues="0.18 0.46 0.68 0.86" />
+            <feFuncR type="table" tableValues="0.026 0.312 0.807 1" />
+            <feFuncG type="table" tableValues="0.037 0.329 0.732 1" />
+            <feFuncB type="table" tableValues="0.202 0.517 0.764 0.966" />
           </feComponentTransfer>
         </filter>
       </svg>

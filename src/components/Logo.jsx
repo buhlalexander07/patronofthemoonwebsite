@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 /** Patron of the Moon monogram: white disc, blue P · moon · T M, set in Cinzel. */
-const BLUE = '#06061E'
-const DISC = '#E2E5E9'
+const BLUE = '#080722'
+const DISC = '#FFFFFF'
 const FONT = '700 100px Cinzel'
 
 // Each letter is fitted into its box (in the 200×200 circle) keeping its natural
