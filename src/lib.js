@@ -75,3 +75,10 @@ export function youtubeId(link) {
   const m = /(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/.exec(link)
   return m ? m[1] : null
 }
+
+/** Pull the playlist id out of a YouTube or YouTube Music link (…?list=…). */
+export function youtubeListId(link) {
+  if (!isFilled(link)) return null
+  const m = /[?&]list=([A-Za-z0-9_-]+)/.exec(link)
+  return m ? m[1] : null
+}

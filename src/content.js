@@ -101,15 +101,20 @@ export const members = [
 /* ---------------------------------- MUSIC --------------------------------- */
 // The EP. Everything here stays hidden until the release date below.
 export const release = {
-  title: '[ADD EP TITLE]',
-  date: '[ADD RELEASE DATE]',            // 'YYYY-MM-DD'. The Music page appears on this day.
+  title: 'Selene',
+  date: '2026-12-06',            // 'YYYY-MM-DD'. The Music page appears on this day.
   type: 'EP',
-  cover: '[ADD COVER — images/music/ep-cover.jpg]',
+  cover: 'public/images/photos/SeleneEPCover.png',
   coverAlt: '',
   // A few sentences about the EP. One string per paragraph.
   about: ['[ADD SHORT WRITE-UP]'],
-  // Paste the EP's normal Spotify link (Share → Copy link to album)
-  spotify: '[ADD SPOTIFY ALBUM LINK]',
+
+
+  // Paste a YouTube or YouTube Music link: a single video (…watch?v=…)
+  // or the whole EP as a playlist (…playlist?list=…). Both work.
+  youtube: 'https://www.youtube.com/playlist?list=PLURmzhsV1zbQ',
+
+
   // Streaming buttons. Unfilled ones are hidden.
   links: [
     { label: 'Spotify', url: '[ADD SPOTIFY LINK]' },
@@ -118,16 +123,16 @@ export const release = {
     { label: 'YouTube Music', url: '[ADD YOUTUBE MUSIC LINK]' },
   ],
   tracks: [
-    { title: '[ADD TRACK TITLE]', length: '[0:00]' },
-    { title: '[ADD TRACK TITLE]', length: '[0:00]' },
-    { title: '[ADD TRACK TITLE]', length: '[0:00]' },
-    { title: '[ADD TRACK TITLE]', length: '[0:00]' },
+    { title: 'Selene', length: '[4:18]', youtube: 'https://youtu.be/QzPJU7q3m7E' },
+    { title: 'Sandcastles (Wait)', length: '[3:12]', youtube: 'https://youtu.be/hWDg984gwWc' },
+    { title: 'Midnight Line', length: '[3:20]', youtube: 'https://youtu.be/L7-mgBUq0EU' },
+    { title: 'See You More', length: '[4:10]', youtube: 'https://youtu.be/oA58FHqGUpw' },
   ],
   credits: [
-    { role: 'Recorded by', name: '[ADD NAME]' },
-    { role: 'Mixed by', name: '[ADD NAME]' },
-    { role: 'Mastered by', name: '[ADD NAME]' },
-    { role: 'Artwork', name: '[ADD NAME]' },
+    { role: 'Recorded by', name: 'Joseph Meyerhofer, Alexander Buhl, Aaron Meyerhofer, Owen Korb' },
+    { role: 'Mixed by', name: 'Joseph Meyerhofer' },
+    { role: 'Mastered by', name: 'Joseph Meyerhofer' },
+    { role: 'Artwork', name: 'Alexander Buhl' },
   ],
 }
 
@@ -183,12 +188,12 @@ export const showsVideo = {
 export const shows = [
   {
     id: 'first-show', // unique, no spaces
-    tag: 'First show', // small label, or ''
-    name: '[ADD EVENT NAME]',
-    date: '[ADD SHOW DATE]', // format: 'YYYY-MM-DD', e.g. '2026-12-12'
-    time: '[ADD DOORS / SET TIME]', // e.g. 'Doors 8pm'
-    venue: '[ADD VENUE NAME]',
-    location: '[ADD CITY, REGION]',
+    tag: 'Next Show', // small label, or ''
+    name: 'B-Side Indie Music Cafe',
+    date: '2027-01-16', // format: 'YYYY-MM-DD', e.g. '2026-12-12'
+    time: '7pm', // e.g. 'Doors 8pm'
+    venue: 'B-Side Indie Music Cafe',
+    location: 'St. Cloud, MN',
     support: ['[ADD SUPPORTING BAND]'], // list of other bands on the bill
     tickets: '[ADD TICKET INFO]', // e.g. '$10 advance / $12 door'
     ticketUrl: '[ADD TICKET URL]',

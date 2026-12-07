@@ -1,20 +1,45 @@
+import { useState, useRef } from 'react'
 import Layout from '../components/Layout.jsx'
 import Photo from '../components/Photo.jsx'
 import Text from '../components/Text.jsx'
+import YouTube from '../components/YouTube.jsx'
 import { DRAFT_MODE, release, copy } from '../content.js'
-import { isFilled, isReleased, spotifyEmbed, parseDate, dateParts } from '../lib.js'
+import { isFilled, isReleased, youtubeId, youtubeListId, parseDate, dateParts } from '../lib.js'
 
 export default function Music() {
+  const [current, setCurrent] = useState(null)
+  const playerRef = useRef(null)
+
   const visible = isReleased(release) || DRAFT_MODE
   const d = parseDate(release.date)
   const parts = d ? dateParts(d) : null
-  const embed = spotifyEmbed(release.spotify)
   const links = (release.links || []).filter((l) => isFilled(l.url) || DRAFT_MODE)
   const tracks = release.tracks.filter((t) => isFilled(t.title) || DRAFT_MODE)
   const credits = release.credits.filter((c) => isFilled(c.name) || DRAFT_MODE)
   const coverAlt = isFilled(release.coverAlt)
     ? release.coverAlt
     : `${isFilled(release.title) ? release.title : 'EP'} cover art`
+
+  // What the player shows: the song someone picked, else the EP link, else the first playable song
+  const chosen = current != null ? tracks[current] : null
+  const firstPlayable = tracks.find((t) => youtubeId(t.youtube))
+  let ytVideo, ytList, ytTitle
+  if (chosen) {
+    ytVideo = youtubeId(chosen.youtube)
+    ytTitle = chosen.title
+  } else if (youtubeId(release.youtube) || youtubeListId(release.youtube)) {
+    ytVideo = youtubeId(release.youtube)
+    ytList = youtubeListId(release.youtube)
+    ytTitle = isFilled(release.title) ? release.title : 'the EP'
+  } else if (firstPlayable) {
+    ytVideo = youtubeId(firstPlayable.youtube)
+    ytTitle = firstPlayable.title
+  }
+
+  const playTrack = (i) => {
+    setCurrent(i)
+    playerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
 
   return (
     <Layout page="music">
@@ -41,46 +66,65 @@ export default function Music() {
                 <Text key={i} as="p" className="release__about" value={p} />
               ))}
 
-              {embed ? (
-                <iframe
-                  className="release__player"
-                  src={embed}
-                  title={`Listen to ${release.title} on Spotify`}
-                  loading="lazy"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                />
+              {ytVideo || ytList ? (
+                <div className="release__video" ref={playerRef}>
+                  <YouTube
+                    key={current ?? 'ep'}
+                    id={ytVideo}
+                    list={ytList}
+                    title={ytTitle}
+                    autoPlay={current != null}
+                  />
+                </div>
               ) : DRAFT_MODE ? (
-                <p className="ph">{release.spotify}</p>
+                <p className="ph">{release.youtube}</p>
               ) : null}
 
-            {links.length > 0 && (
-            <ul className="release__links">
-                {links.map((l) => (
-                <li key={l.label}>
-                    {isFilled(l.url) ? (
-                    <a className="btn" href={l.url} target="_blank" rel="noopener noreferrer">
-                        {l.label} <span aria-hidden="true">{'\u2197\uFE0E'}</span>
-                        <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                    ) : (
-                    <span className="ph">{l.label}: {l.url}</span>
-                    )}
-                </li>
-                ))}
-            </ul>
-            )}
+              {links.length > 0 && (
+                <ul className="release__links">
+                  {links.map((l) => (
+                    <li key={l.label}>
+                      {isFilled(l.url) ? (
+                        <a className="btn" href={l.url} target="_blank" rel="noopener noreferrer">
+                          {l.label} <span aria-hidden="true">{'\u2197\uFE0E'}</span>
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        <span className="ph">{l.label}: {l.url}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               {tracks.length > 0 && (
                 <section className="release__section" aria-labelledby="tracks-title">
                   <h3 id="tracks-title" className="kicker">tracklist</h3>
                   <ol className="tracks">
-                    {tracks.map((t, i) => (
-                      <li key={i} className="tracks__row">
-                        <span className="tracks__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                        <Text className="tracks__title" value={t.title} />
-                        <Text className="tracks__len" value={t.length} />
-                      </li>
-                    ))}
+                    {tracks.map((t, i) => {
+                      const playable = !!youtubeId(t.youtube)
+                      return (
+                        <li key={i} className={`tracks__row${current === i ? ' is-playing' : ''}`}>
+                          <span className="tracks__num" aria-hidden="true">
+                            {current === i ? '▶\uFE0E' : String(i + 1).padStart(2, '0')}
+                          </span>
+                          {playable ? (
+                            <button
+                              type="button"
+                              className="tracks__play"
+                              aria-pressed={current === i}
+                              aria-label={`Play ${isFilled(t.title) ? t.title : `track ${i + 1}`}`}
+                              onClick={() => playTrack(i)}
+                            >
+                              <Text className="tracks__title" value={t.title} />
+                            </button>
+                          ) : (
+                            <Text className="tracks__title" value={t.title} />
+                          )}
+                          <Text className="tracks__len" value={t.length} />
+                        </li>
+                      )
+                    })}
                   </ol>
                 </section>
               )}

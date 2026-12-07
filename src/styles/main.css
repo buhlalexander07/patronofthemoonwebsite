@@ -507,7 +507,10 @@ figcaption {
 
 /* MUSIC ------------------------------------------------------------------ */
 .release { display: grid; gap: var(--s-5); }
-.release__cover .photo { box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.75); }
+.release__cover .photo {
+  border: 12px solid #EFEBE6;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.75);
+}
 .release__meta {
   margin: 0 0 0.5rem; font-family: var(--font-type); font-size: 0.8rem;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--moon);
@@ -520,7 +523,7 @@ figcaption {
   max-width: 52ch; font-family: var(--font-display);
   font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.55; color: var(--frost);
 }
-.release__player { display: block; width: 100%; height: 352px; margin: 1.5rem 0; border: 0; border-radius: 12px; }
+.release__video { margin: 1.5rem 0; }
 .release__links { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .release__section { margin-top: var(--s-5); }
 .tracks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -531,6 +534,14 @@ figcaption {
 .tracks__num { font-family: var(--font-type); font-size: 0.75rem; color: var(--moon); }
 .tracks__title { color: var(--frost); }
 .tracks__len { font-family: var(--font-type); font-size: 0.8rem; color: var(--moon); }
+.tracks__play {
+  display: block; width: 100%; min-height: 44px; padding: 0; margin: -0.7rem 0;
+  background: none; border: 0; font: inherit; text-align: left; cursor: pointer;
+}
+.tracks__play:hover .tracks__title { text-decoration: underline; text-underline-offset: 0.25em; }
+.tracks__row.is-playing .tracks__num,
+.tracks__row.is-playing .tracks__title { color: var(--frost); }
+.tracks__row.is-playing .tracks__num { font-size: 0.7rem; }
 .credits { margin: 0; border-top: 1px solid var(--line); }
 .credits__row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 .credits__row dt { padding-top: 0.2em; font-family: var(--font-type); font-size: 0.75rem; color: var(--moon); }
