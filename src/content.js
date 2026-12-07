@@ -23,6 +23,7 @@ export const site = {
   // Band logo. Leave '' to use the typographic wordmark. e.g. 'images/logo/logo.png'
   logo: '',
   email: 'patronofthemoonband@gmail.com', // [ADD CONTACT EMAIL]
+  credit: { name: 'Alexander Buhl', url: '' },
 }
 
 // Social links. Only filled-in links appear on the live site.

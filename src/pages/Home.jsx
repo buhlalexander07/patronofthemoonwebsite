@@ -1,17 +1,8 @@
-import Layout from '../components/Layout.jsx'
-import Photo from '../components/Photo.jsx'
-import MoonField from '../components/MoonField.jsx'
-import { DRAFT_MODE, site, home, shows, copy, release } from '../content.js'
-import { isFilled, url, splitShows, dateParts, isReleased } from '../lib.js'
+import { DRAFT_MODE, site, home, copy, release } from '../content.js'
+import { isFilled, url, isReleased } from '../lib.js'
 
 export default function Home() {
   const hasHero = isFilled(home.heroImage.src)
-
-  const next = splitShows(shows).upcoming[0]
-  const nextParts = next && next._date ? dateParts(next._date) : null
-  const showsNote = nextParts
-    ? `Next: ${nextParts.day} ${nextParts.month}${isFilled(next.venue) ? ` · ${next.venue}` : ''}`
-    : null
 
   return (
     <Layout page="home">
@@ -39,18 +30,14 @@ export default function Home() {
       <nav className="signposts" aria-label="Explore the site">
         {home.signposts
           .filter((s) => s.id !== 'music' || isReleased(release) || DRAFT_MODE)
-          .map((s) => {
-          const note = s.id === 'shows' ? showsNote : null
-          return (
+          .map((s) => (
             <a key={s.id} className="signpost" href={url(s.href)}>
               <Photo src={s.photo} alt="" className="signpost__photo" />
               <span className="signpost__text">
                 <span className="signpost__label">{s.label}</span>
-                {note && <span className="signpost__note">{note}</span>}
               </span>
             </a>
-          )
-        })}
+          ))}
       </nav>
     </Layout>
   )

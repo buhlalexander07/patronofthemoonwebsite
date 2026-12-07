@@ -59,6 +59,19 @@ export default function Layout({ page, children }) {
         <p className="footer__meta">
           <EmailLink className="footer__email" />
           <span className="footer__copy">© {new Date().getFullYear()} Patron of the Moon</span>
+          {isFilled(site.credit?.name) && (
+            <span className="footer__credit">
+              Site by{' '}
+              {isFilled(site.credit.url) ? (
+                <a href={site.credit.url} target="_blank" rel="noopener noreferrer">
+                  {site.credit.name}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                site.credit.name
+              )}
+            </span>
+          )}
         </p>
       </footer>
 

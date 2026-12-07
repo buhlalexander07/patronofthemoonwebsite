@@ -592,3 +592,9 @@ figcaption {
   .footer__meta { flex-direction: row; align-items: center; gap: 0 0.6em; }
   .footer__email + .footer__copy::before { content: '·'; margin-right: 0.6em; }
 }
+
+.footer__credit a { color: inherit; }
+.footer__credit a:hover { color: var(--frost); }
+@media (min-width: 768px) {
+  .footer__copy + .footer__credit::before { content: '·'; margin-right: 0.6em; }
+}
