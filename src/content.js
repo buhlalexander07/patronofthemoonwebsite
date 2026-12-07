@@ -54,7 +54,7 @@ export const home = {
   // The three big links under the hero, in order. photo: any image path in /public.
   signposts: [
     { id: 'about', label: 'About', href: 'about/', photo: 'images/photos/group-01.JPG' },
-    { id: 'music', label: 'Music', href: 'music/', photo: 'images/photos/aesthetic-02.JPG' },
+    { id: 'music', label: 'Music', href: 'music/', photo: 'images/photos/SeleneEPCover.png' },
     { id: 'shows', label: 'Shows', href: 'shows/', photo: 'images/photos/rehearsal-01.JPG' },
     { id: 'photos', label: 'Photos', href: 'photos/', photo: 'images/photos/aesthetic-01.JPG' },
   ],
