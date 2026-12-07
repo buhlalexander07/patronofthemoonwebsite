@@ -1,3 +1,6 @@
+import Layout from '../components/Layout.jsx'
+import Photo from '../components/Photo.jsx'
+import MoonField from '../components/MoonField.jsx'
 import { DRAFT_MODE, site, home, copy, release } from '../content.js'
 import { isFilled, url, isReleased } from '../lib.js'
 
