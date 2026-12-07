@@ -104,7 +104,7 @@ export const release = {
   title: 'Selene',
   date: '2026-12-06',            // 'YYYY-MM-DD'. The Music page appears on this day.
   type: 'EP',
-  cover: 'public/images/photos/SeleneEPCover.png',
+  cover: 'images/photos/SeleneEPCover.png',
   coverAlt: '',
   // A few sentences about the EP. One string per paragraph.
   about: ['[ADD SHORT WRITE-UP]'],
