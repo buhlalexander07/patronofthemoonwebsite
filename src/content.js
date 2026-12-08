@@ -123,7 +123,7 @@ export const release = {
   // Genre tags shown under the title.
   genres: ['Alternative', 'Dream Pop', 'Dream Rock', 'Indie Rock', 'Indie', 'Alternative Rock', 'Alt Rock'],
   // A few sentences about the EP. One string per paragraph.
-  about: ['[ADD SHORT WRITE-UP]'],
+  about: ['Selene (EP) tells the story of the relationship between the narrator and Selene. It begins with the narrator\'s naive desire, which, although reciprocated, is eventually washed away by the dreams that are pulling them apart. However, the love they felt is still present, suggesting they may find each other again in the future.'],
 
   // Paste a YouTube or YouTube Music link: a single video (…watch?v=…)
   // or the whole EP as a playlist (…playlist?list=…). Both work.
