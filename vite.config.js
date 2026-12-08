@@ -6,23 +6,42 @@ import { site } from './src/content.js'
 const root = fileURLToPath(new URL('.', import.meta.url))
 const page = (p) => root + p
 
-// '/' locally and for custom domains. '/<repo-name>/' on GitHub project sites
-// (the deploy workflow sets this automatically).
+// '/' locally and for custom domains. '/<repo-name>/' on GitHub project sites.
 const base = process.env.BASE_PATH || '/'
 
 const isPlaceholder = (v) => !v || /^\[.*\]$/.test(String(v).trim())
 const SITE_URL = isPlaceholder(site.url) ? '' : String(site.url).replace(/\/+$/, '')
 const PAGES = ['', 'about/', 'music/', 'photos/', 'shows/', 'contact/']
 
-// Fills absolute URLs into the HTML and writes sitemap.xml + robots.txt at build time.
+// GoatCounter visitor stats (code set in src/content.js → site.analytics)
+const ANALYTICS = isPlaceholder(site.analytics) ? '' : String(site.analytics).trim()
+const ANALYTICS_TAG = ANALYTICS
+  ? `<script data-goatcounter="https://${ANALYTICS}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
+  : ''
+
+// Fills absolute URLs into the HTML, adds visitor stats, and writes sitemap.xml + robots.txt at build time.
 function siteFiles() {
+  let isBuild = false
+
   return {
     name: 'patron-site-files',
+
+    configResolved(config) {
+      isBuild = config.command === 'build'
+    },
+
     transformIndexHtml(html) {
-      return SITE_URL
+      let out = SITE_URL
         ? html.replaceAll('__SITE_URL__', SITE_URL)
         : html.replace(/^.*__SITE_URL__.*\r?\n/gm, '') // drop canonical/OG-url tags until site.url is set
+
+      // Visitor stats on the live site only, not on localhost
+      if (isBuild && ANALYTICS_TAG) {
+        out = out.replace('</head>', `    ${ANALYTICS_TAG}\n  </head>`)
+      }
+      return out
     },
+
     generateBundle() {
       const robots = ['User-agent: *', 'Allow: /']
       if (SITE_URL) {

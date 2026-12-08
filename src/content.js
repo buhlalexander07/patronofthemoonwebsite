@@ -24,6 +24,10 @@ export const site = {
   logo: '',
   email: 'patronofthemoonband@gmail.com', // [ADD CONTACT EMAIL]
   credit: { name: 'Alexander Buhl', url: '' },
+  // Visitor stats. Leave '' to turn off.
+  // GoatCounter: your site code, e.g. 'patronofthemoon' (from patronofthemoon.goatcounter.com)
+  // Cloudflare: 'cf:' + your token, e.g. 'cf:abc123...'
+  analytics: 'patronofthemoonband',
 }
 
 // Social links. Only filled-in links appear on the live site.
