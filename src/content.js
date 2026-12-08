@@ -63,7 +63,7 @@ export const home = {
 /* ---------------------------------- ABOUT --------------------------------- */
 export const about = {
   bio: [
-    'Patron of the Moon is a Minneapolis indie band formed by a group of University of Minnesota engineering students who probably had something better to be doing. They make hazy guitar music that falls somewhere between Her\'s, The Strokes, and The Backseat Lovers. Their songs are about being young now, and feeling like you showed up after the party ended.',
+    'Patron of the Moon is a Minneapolis indie band formed by a group of University of Minnesota engineering students who were supposed to be studying. They make hazy guitar music that falls somewhere between Her\'s, The Strokes, and The Backseat Lovers. Their songs are about being young now, and feeling like you showed up after the party ended.',
     '[PLACEHOLDER: FINAL BAND BIOGRAPHY — paragraph two (optional)]',
   ],
   // Band photo beside the bio. ratio e.g. '4/5', '3/4'; treatment: natural | cold | haze | mono
