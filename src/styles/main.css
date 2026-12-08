@@ -546,6 +546,33 @@ figcaption {
 .credits__row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 .credits__row dt { padding-top: 0.2em; font-family: var(--font-type); font-size: 0.75rem; color: var(--moon); }
 .credits__row dd { margin: 0; color: var(--frost); }
+/* genre tags */
+.release__genres { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.release__genres li {
+  padding: 0.2em 0.65em; border: 1px solid var(--line-strong);
+  font-family: var(--font-type); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--silver);
+}
+
+/* copyright line */
+.release__copy { margin: 1rem 0 0; font-family: var(--font-type); font-size: 0.72rem; color: var(--moon); }
+
+/* per-song lyrics & credits */
+.tracks__more { grid-column: 2 / -1; }
+.tracks__more summary {
+  display: inline-flex; align-items: center; gap: 0.5em; min-height: 36px;
+  font-family: var(--font-type); font-size: 0.72rem; letter-spacing: 0.08em;
+  color: var(--moon); cursor: pointer; list-style: none;
+}
+.tracks__more summary::-webkit-details-marker { display: none; }
+.tracks__more summary::before { content: '+'; width: 1ch; }
+.tracks__more[open] summary::before { content: '−'; }
+.tracks__more summary:hover { color: var(--frost); }
+.tracks__panel { padding: 0.5rem 0 1.25rem; }
+.tracks__lyrics {
+  margin: 0 0 1.5rem; white-space: pre-line;
+  font-family: var(--font-display); font-size: 1.05rem; line-height: 1.65; color: var(--frost);
+}
+.credits--song .credits__row { grid-template-columns: 7.5rem 1fr; font-size: 0.92rem; }
 @media (min-width: 1024px) {
   .release { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: start; }
   .release__cover { grid-column: 1 / 6; position: sticky; top: 2rem; }

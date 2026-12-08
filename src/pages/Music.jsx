@@ -5,6 +5,7 @@ import Text from '../components/Text.jsx'
 import YouTube from '../components/YouTube.jsx'
 import { DRAFT_MODE, release, copy } from '../content.js'
 import { isFilled, isReleased, youtubeId, youtubeListId, parseDate, dateParts } from '../lib.js'
+import { lyrics } from '../lyrics.js'
 
 export default function Music() {
   const [current, setCurrent] = useState(null)
@@ -13,6 +14,7 @@ export default function Music() {
   const visible = isReleased(release) || DRAFT_MODE
   const d = parseDate(release.date)
   const parts = d ? dateParts(d) : null
+  const genres = (release.genres || []).filter(isFilled)
   const links = (release.links || []).filter((l) => isFilled(l.url) || DRAFT_MODE)
   const tracks = release.tracks.filter((t) => isFilled(t.title) || DRAFT_MODE)
   const credits = release.credits.filter((c) => isFilled(c.name) || DRAFT_MODE)
@@ -62,6 +64,13 @@ export default function Music() {
                 {release.type}{parts ? ` · ${parts.day} ${parts.month} ${parts.year}` : ''}
               </p>
               <Text as="h2" id="release-title" className="release__title" value={release.title} />
+
+              {genres.length > 0 && (
+                <ul className="release__genres" aria-label="Genres">
+                  {genres.map((g) => <li key={g}>{g}</li>)}
+                </ul>
+              )}
+
               {release.about.map((p, i) => (
                 <Text key={i} as="p" className="release__about" value={p} />
               ))}
@@ -103,6 +112,14 @@ export default function Music() {
                   <ol className="tracks">
                     {tracks.map((t, i) => {
                       const playable = !!youtubeId(t.youtube)
+                      const songCredits = (t.credits || []).filter((c) => isFilled(c.name) || DRAFT_MODE)
+                      const words = lyrics[t.title] ?? t.lyrics
+                      const hasLyrics = isFilled(words) || (DRAFT_MODE && !!words)
+                      const moreLabel = [hasLyrics && 'lyrics', songCredits.length > 0 && 'credits']
+                        .filter(Boolean)
+                        .join(' & ')
+                      const name = isFilled(t.title) ? t.title : `track ${i + 1}`
+
                       return (
                         <li key={i} className={`tracks__row${current === i ? ' is-playing' : ''}`}>
                           <span className="tracks__num" aria-hidden="true">
@@ -113,7 +130,7 @@ export default function Music() {
                               type="button"
                               className="tracks__play"
                               aria-pressed={current === i}
-                              aria-label={`Play ${isFilled(t.title) ? t.title : `track ${i + 1}`}`}
+                              aria-label={`Play ${name}`}
                               onClick={() => playTrack(i)}
                             >
                               <Text className="tracks__title" value={t.title} />
@@ -122,6 +139,29 @@ export default function Music() {
                             <Text className="tracks__title" value={t.title} />
                           )}
                           <Text className="tracks__len" value={t.length} />
+
+                          {moreLabel && (
+                            <details className="tracks__more">
+                              <summary>
+                                {moreLabel}
+                                <span className="sr-only"> for {name}</span>
+                              </summary>
+                              <div className="tracks__panel">
+                                {hasLyrics && <Text as="p" className="tracks__lyrics" value={words} />}
+                                {songCredits.length > 0 && (
+                                  <dl className="credits credits--song">
+                                    {songCredits.map((c, j) => (
+                                      <div key={j} className="credits__row">
+                                        <dt>{c.role}</dt>
+                                        <Text as="dd" value={c.name} />
+                                      </div>
+                                    ))}
+                                  </dl>
+                                )}
+                                <Text as="p" className="release__copy" value={release.copyright} />
+                              </div>
+                            </details>
+                          )}
                         </li>
                       )
                     })}
@@ -140,6 +180,7 @@ export default function Music() {
                       </div>
                     ))}
                   </dl>
+                  <Text as="p" className="release__copy" value={release.copyright} />
                 </section>
               )}
             </div>

@@ -19,7 +19,7 @@ export const site = {
   // Full public address, no trailing slash. Used for the sitemap and link previews.
   // e.g. 'https://yourname.github.io/patron-of-the-moon' or 'https://patronofthemoon.com'
   url: 'https://patronofthemoon.com',
-  genres: ['Indie Rock, Alternative Rock, Dream Pop'],
+  genres: ['Alternative', 'Dream Pop', 'Dream Rock', 'Indie Rock', 'Indie', 'Alternative Rock', 'Alt Rock'],
   // Band logo. Leave '' to use the typographic wordmark. e.g. 'images/logo/logo.png'
   logo: '',
   email: 'patronofthemoonband@gmail.com', // [ADD CONTACT EMAIL]
@@ -63,7 +63,7 @@ export const home = {
 /* ---------------------------------- ABOUT --------------------------------- */
 export const about = {
   bio: [
-    'Patron of the Moon is an indie alternative band based in Minneapolis, formed by a group of U of M engineering school students who were supposed to be doing homework. They make hazy, nostalgic guitar music that falls somewhere between Her\'s, The Strokes, and The Backseat Lovers. The songs are about being young now, and feeling like you showed up after the party ended. It’s music for missing something you can’t name while the present refuses to slow down.',
+    'Patron of the Moon is an indie alternative band based in Minneapolis, formed by a group of U of M engineering school students who were supposed to be doing homework. They make hazy, nostalgic guitar music that falls somewhere between Her\'s, The Strokes, and The Backseat Lovers. The songs are about being young now, and feeling like you showed up after the party ended.',
     '[PLACEHOLDER: FINAL BAND BIOGRAPHY — paragraph two (optional)]',
   ],
   // Band photo beside the bio. ratio e.g. '4/5', '3/4'; treatment: natural | cold | haze | mono
@@ -101,20 +101,33 @@ export const members = [
 
 /* ---------------------------------- MUSIC --------------------------------- */
 // The EP. Everything here stays hidden until the release date below.
+// Credits shared by every song. Each song passes in its own writers.
+const songCredits = (writers) => [
+  { role: 'Written by', name: writers },
+  { role: 'Produced by', name: 'Joseph Meyerhofer' },
+  { role: 'Recorded by', name: 'Joseph Meyerhofer' },
+  { role: 'Vocals', name: 'Alexander Buhl' },
+  { role: 'Guitar', name: 'Joseph Meyerhofer' },
+  { role: 'Bass', name: 'Aaron Meyerhofer' },
+  { role: 'Drums', name: 'Owen Korb' },
+  { role: 'Mixed by', name: 'Joseph Meyerhofer' },
+  { role: 'Mastered by', name: 'Joseph Meyerhofer' },
+]
+
 export const release = {
   title: 'Selene',
-  date: '2026-12-06',            // 'YYYY-MM-DD'. The Music page appears on this day.
+  date: '2026-12-07',            // 'YYYY-MM-DD'. The Music page appears on this day.
   type: 'EP',
   cover: 'images/photos/SeleneEPCover.png',
   coverAlt: '',
+  // Genre tags shown under the title.
+  genres: ['Alternative', 'Dream Pop', 'Dream Rock', 'Indie Rock', 'Indie', 'Alternative Rock', 'Alt Rock'],
   // A few sentences about the EP. One string per paragraph.
   about: ['[ADD SHORT WRITE-UP]'],
-
 
   // Paste a YouTube or YouTube Music link: a single video (…watch?v=…)
   // or the whole EP as a playlist (…playlist?list=…). Both work.
   youtube: 'https://www.youtube.com/playlist?list=PLURmzhsV1zbQ',
-
 
   // Streaming buttons. Unfilled ones are hidden.
   links: [
@@ -123,18 +136,45 @@ export const release = {
     { label: 'Bandcamp', url: '[ADD BANDCAMP LINK]' },
     { label: 'YouTube Music', url: '[ADD YOUTUBE MUSIC LINK]' },
   ],
+
+  // Lyrics: paste them between the backticks ` `. Line breaks are kept,
+  // so leave a blank line between verses. (If a lyric contains a backtick, write \` instead.)
   tracks: [
-    { title: 'Selene', length: '[4:18]', youtube: 'https://youtu.be/QzPJU7q3m7E' },
-    { title: 'Sandcastles (Wait)', length: '[3:12]', youtube: 'https://youtu.be/hWDg984gwWc' },
-    { title: 'Midnight Line', length: '[3:20]', youtube: 'https://youtu.be/L7-mgBUq0EU' },
-    { title: 'See You More', length: '[4:10]', youtube: 'https://youtu.be/oA58FHqGUpw' },
+    {
+      title: 'Selene', length: '4:18', youtube: 'https://youtu.be/QzPJU7q3m7E',
+      credits: songCredits('Joseph Meyerhofer, Alexander Buhl'),
+    },
+    {
+      title: 'Sandcastles (Wait)', length: '3:12', youtube: 'https://youtu.be/hWDg984gwWc',
+      credits: songCredits('Joseph Meyerhofer, Alexander Buhl, Aaron Meyerhofer'),
+    },
+    {
+      title: 'Midnight Line', length: '3:20', youtube: 'https://youtu.be/L7-mgBUq0EU',
+      credits: songCredits('Joseph Meyerhofer, Alexander Buhl'),
+    },
+    {
+      title: 'See You More', length: '4:10', youtube: 'https://youtu.be/oA58FHqGUpw',
+      credits: songCredits('Joseph Meyerhofer, Alexander Buhl'),
+    },
   ],
+
+  // Album credits, in this order.
   credits: [
-    { role: 'Recorded by', name: 'Joseph Meyerhofer, Alexander Buhl, Aaron Meyerhofer, Owen Korb' },
+    { role: 'Songwriters', name: 'Joseph Meyerhofer, Alexander Buhl, Aaron Meyerhofer' },
+    { role: 'Produced by', name: 'Joseph Meyerhofer' },
+    { role: 'Recorded by', name: 'Joseph Meyerhofer' },
+    { role: 'Vocals', name: 'Alexander Buhl' },
+    { role: 'Guitar', name: 'Joseph Meyerhofer' },
+    { role: 'Bass', name: 'Aaron Meyerhofer' },
+    { role: 'Drums', name: 'Owen Korb' },
     { role: 'Mixed by', name: 'Joseph Meyerhofer' },
     { role: 'Mastered by', name: 'Joseph Meyerhofer' },
-    { role: 'Artwork', name: 'Alexander Buhl' },
+    { role: 'Cover Artwork', name: 'Alexander Buhl, Joseph Meyerhofer' },
+    { role: 'Graphic Design', name: 'Alexander Buhl' },
   ],
+
+  // Shown under the album credits and under each song's credits.
+  copyright: '© 2026 Patron of the Moon. All rights reserved.',
 }
 
 /* --------------------------------- PHOTOS --------------------------------- */
