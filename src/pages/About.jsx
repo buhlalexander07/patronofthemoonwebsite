@@ -1,14 +1,22 @@
 import Layout from '../components/Layout.jsx'
 import Photo from '../components/Photo.jsx'
 import Text from '../components/Text.jsx'
-import { DRAFT_MODE, about, members } from '../content.js'
-import { isFilled } from '../lib.js'
+import YouTube from '../components/YouTube.jsx'
+import { DRAFT_MODE, about, members, aboutVideo } from '../content.js'
+import { isFilled, youtubeId, parseDate, dateParts } from '../lib.js'
 
 const RATIO = '4/5'
 const TREATMENTS = ['cold', 'natural', 'mono', 'haze']
 
 export default function About() {
   const crew = members.filter((m) => isFilled(m.name) || DRAFT_MODE)
+  const videoId = youtubeId(aboutVideo?.youtube)
+  const vd = parseDate(aboutVideo?.date)
+  const vp = vd ? dateParts(vd) : null
+  const videoWhere = [
+    isFilled(aboutVideo?.venue) ? `Rehearsal at ${aboutVideo.venue}` : null,
+    vp ? `${vp.month} ${vp.year}` : null,
+  ].filter(Boolean).join(' · ')
 
   return (
     <Layout page="about">
@@ -22,15 +30,16 @@ export default function About() {
           <div className="bio__text">
             {about.bio.map((p, i) => <Text key={i} as="p" value={p} />)}
           </div>
-          {(isFilled(about.photo?.src) || DRAFT_MODE) && (
-            <figure className="bio__photo">
-              <Photo
-                src={about.photo?.src}
-                alt={isFilled(about.photo?.alt) ? about.photo.alt : 'Patron of the Moon'}
-                ratio={about.photo?.ratio || '4/5'}
-                treatment={about.photo?.treatment || 'cold'}
-                label="[ADD BAND PHOTO]"
+          {videoId && (
+            <figure className="bio__video">
+              <YouTube
+                id={videoId}
+                title={isFilled(aboutVideo.title) ? `${aboutVideo.title}, in rehearsal` : 'Rehearsal video'}
               />
+              <figcaption className="live__caption">
+                <Text className="live__title" value={aboutVideo.title} />
+                {videoWhere && <span className="live__where">{videoWhere}</span>}
+              </figcaption>
             </figure>
           )}
         </section>

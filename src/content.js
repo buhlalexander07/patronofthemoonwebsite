@@ -75,6 +75,14 @@ export const about = {
   influences: ['Her\'s', 'The Backseat Lovers', 'The Strokes'],
 }
 
+// Video beside the bio on the About page.
+export const aboutVideo = {
+  title: 'Selene',
+  venue: 'Huntington Bank Stadium',
+  date: '2026-11-22',
+  youtube: 'https://youtu.be/SWtOB0dqF9Y',
+}
+
 // Add or remove member blocks freely; the layout adapts.
 export const members = [
   {
@@ -212,6 +220,7 @@ export const photos = [
   { id: 'group-03', category: 'portraits', src: 'images/photos/group-03.JPG', alt: '', caption: '' },
   { id: 'aesthetic-05', category: 'other', src: 'images/photos/aesthetic-05.JPG', alt: '', caption: '' },
   { id: 'aesthetic-06', category: 'other', src: 'images/photos/aesthetic-06.JPG', alt: '', caption: '' },
+  { id: 'band', category: 'portraits', src: 'images/photos/band.JPG', alt: '', caption: '' },
 
   // Slots for upcoming photos (hidden on the live site until filled in)
   
@@ -220,13 +229,6 @@ export const photos = [
 ]
 
 /* ---------------------------------- SHOWS --------------------------------- */
-// Live video at the top of the Shows page when there are no upcoming dates.
-export const showsVideo = {
-  title: 'Selene',
-  venue: 'Huntington Bank Stadium',
-  date: '2026-11-22',
-  youtube: 'https://youtu.be/SWtOB0dqF9Y',
-}
 
 // Copy a block to add a show. Past dates move to "Past" automatically.
 // Unfilled fields are hidden on the live site.
@@ -239,6 +241,20 @@ export const shows = [
     time: '7pm', // e.g. 'Doors 8pm'
     venue: 'B-Side Indie Music Cafe',
     location: 'St. Cloud, MN',
+    support: ['[ADD SUPPORTING BAND]'], // list of other bands on the bill
+    tickets: '[ADD TICKET INFO]', // e.g. '$10 advance / $12 door'
+    ticketUrl: '[ADD TICKET URL]',
+    artwork: { src: '[ADD VENUE ARTWORK — images/shows/first-show.jpg]', alt: '', ratio: '4/5' },
+    details: '[ADD DETAILS — age restrictions, accessibility, etc.]',
+  },
+  {
+    id: 'battle-of-the-bands', // unique, no spaces
+    tag: '', // small label, or ''
+    name: 'Battle of the Bands',
+    date: '2027-02-05', // format: 'YYYY-MM-DD', e.g. '2026-12-12'
+    time: '7pm', // e.g. 'Doors 8pm'
+    venue: 'The Whole, Coffman Memorial Union',
+    location: 'Minneapolis, MN',
     support: ['[ADD SUPPORTING BAND]'], // list of other bands on the bill
     tickets: '[ADD TICKET INFO]', // e.g. '$10 advance / $12 door'
     ticketUrl: '[ADD TICKET URL]',

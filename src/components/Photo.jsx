@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { DRAFT_MODE } from '../content.js'
 import { isFilled, url } from '../lib.js'
 
@@ -18,11 +18,19 @@ export default function Photo({ src, alt = '', ratio, keepColor = false, classNa
     .join(' ')
 
   const draftLabel = state === 'error' ? `[FILE NOT FOUND] ${src}` : src || label || '[ADD PHOTO]'
+  const imgRef = useRef(null)
+
+  // Catch images that finished loading (or failed) before React attached
+  useEffect(() => {
+    const img = imgRef.current
+    if (img && img.complete) setState(img.naturalWidth ? 'loaded' : 'error')
+  }, [])
 
   return (
     <div className={classes} style={ratio ? { aspectRatio: ratio } : undefined}>
       {usable ? (
         <img
+          ref={imgRef}
           src={url(src)}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}

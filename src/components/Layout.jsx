@@ -4,6 +4,7 @@ import { SocialLinks, EmailLink } from './Links.jsx'
 
 
 const NAV = [
+  { id: 'home', label: 'Home', href: '' },
   { id: 'about', label: 'About', href: 'about/' },
   { id: 'music', label: 'Music', href: 'music/' },
   { id: 'shows', label: 'Shows', href: 'shows/' },
