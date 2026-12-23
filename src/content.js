@@ -236,16 +236,16 @@ export const shows = [
   {
     id: 'first-show', // unique, no spaces
     tag: 'Next Show', // small label, or ''
-    name: 'B-Side Indie Music Cafe',
+    name: 'Young Artist Showcase',
     date: '2027-01-16', // format: 'YYYY-MM-DD', e.g. '2026-12-12'
-    time: '7pm', // e.g. 'Doors 8pm'
+    time: 'Doors 5:30pm', // e.g. 'Doors 8pm'
     venue: 'B-Side Indie Music Cafe',
     location: 'St. Cloud, MN',
-    support: ['[ADD SUPPORTING BAND]'], // list of other bands on the bill
-    tickets: '[ADD TICKET INFO]', // e.g. '$10 advance / $12 door'
-    ticketUrl: '[ADD TICKET URL]',
-    artwork: { src: '[ADD VENUE ARTWORK — images/shows/first-show.jpg]', alt: '', ratio: '4/5' },
-    details: '[ADD DETAILS — age restrictions, accessibility, etc.]',
+    support: ['6 Second Rule, Martialarts, Envy4Me, TinSkin'], // list of other bands on the bill
+    tickets: 'Tickets are $10', // e.g. '$10 advance / $12 door'
+    ticketUrl: 'https://linktr.ee/project37.mn?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf3qNJBZfj_6Yhm0C58yEz8HHdIzPJGP0cmve7l4HkoNWkdBgpJSLyzXyLWBg_aem_IvnBH5iOiMqwfWgNX6RcUQ',
+    artwork: { src: 'images/photos/BsideShow.jpg', alt: '', ratio: '4/5' },
+    details: 'All ages friendly and sober for non-profit coffee shop',
   },
   {
     id: 'battle-of-the-bands', // unique, no spaces
