@@ -243,7 +243,7 @@ export const shows = [
     location: 'St. Cloud, MN',
     support: ['6 Second Rule, Martialarts, Envy4Me, TinSkin'], // list of other bands on the bill
     tickets: 'Tickets are $10', // e.g. '$10 advance / $12 door'
-    ticketUrl: 'https://linktr.ee/project37.mn?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf3qNJBZfj_6Yhm0C58yEz8HHdIzPJGP0cmve7l4HkoNWkdBgpJSLyzXyLWBg_aem_IvnBH5iOiMqwfWgNX6RcUQ',
+    ticketUrl: 'https://givebutter.com/01-16-27',
     artwork: { src: 'images/photos/BsideShow.jpg', alt: '', ratio: '4/5' },
     details: 'All ages friendly and sober for non-profit coffee shop',
   },
